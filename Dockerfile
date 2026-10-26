@@ -19,10 +19,14 @@ RUN if [ -f /etc/ca-certificates.conf ]; then \
       sed -i -e 's|^mozilla/emSign_ECC_Root_CA_-_G3.crt|!&|' -e 's|^mozilla/Comodo_AAA_Services_root.crt|!&|' /etc/ca-certificates.conf \
       && update-ca-certificates; \
     fi; rm -rf /var/lib/apt/lists/*
-# Remove the eMudhra ECC G3 root from the JDK trust store (CVE-2026-111943)
-RUN keytool -delete -cacerts -storepass changeit \
-      -alias "cn_emsign_ecc_root_ca__g3,o_emudhra_technologies_limited,ou_emsign_pki,c_in [jdk]" \
- && cp "$(readlink -f "$JAVA_HOME/lib/security/cacerts")" /tmp/cacerts
+# Remove the eMudhra ECC G3 root when its alias is present (CVE-2026-111943).
+RUN set -eu; \
+    cert_alias="cn_emsign_ecc_root_ca__g3,o_emudhra_technologies_limited,ou_emsign_pki,c_in [jdk]"; \
+    keytool -list -cacerts -storepass changeit >/dev/null; \
+    if keytool -list -cacerts -storepass changeit -alias "$cert_alias" >/dev/null 2>&1; then \
+      keytool -delete -cacerts -storepass changeit -alias "$cert_alias"; \
+    fi; \
+    cp "$(readlink -f "$JAVA_HOME/lib/security/cacerts")" /tmp/cacerts
 
 FROM ${BASE_IMAGE}
 COPY --from=ca-fix /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
