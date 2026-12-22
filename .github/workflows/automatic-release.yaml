@@ -11,7 +11,7 @@ on:
 jobs:
   update-release:
     name: Update release draft
-    runs-on: idener-runners
+    runs-on: ubuntu-latest
     permissions:
       contents: write      # required to create a github release
       pull-requests: write # required for autolabeler

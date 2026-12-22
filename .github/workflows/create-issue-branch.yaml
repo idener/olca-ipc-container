@@ -7,7 +7,7 @@ on:
 
 jobs:
   create_issue_branch_job:
-    runs-on: idener-runners
+    runs-on: ubuntu-latest
     steps:
       - name: Create Issue Branch
         uses: robvanderleek/create-issue-branch@main

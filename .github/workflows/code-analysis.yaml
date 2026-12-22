@@ -9,7 +9,7 @@ on:
 jobs:
   linter:
     name: Lint code
-    runs-on: idener-runners
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Code

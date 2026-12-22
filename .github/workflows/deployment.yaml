@@ -27,7 +27,7 @@ jobs:
 
   build-and-push:
     name: Build & push image
-    runs-on: idener-runners
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository code
