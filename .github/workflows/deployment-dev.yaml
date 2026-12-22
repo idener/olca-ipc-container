@@ -11,18 +11,18 @@ name: Image deployment on development environment
 on:
   workflow_dispatch:
 
-
 env:
   IMAGE_NAME: terasun/openlca
   REGISTRY_URL: registry.idener.ai
-
 
 concurrency:
   group: ${{ github.ref }}
   cancel-in-progress: true
 
-jobs:
+permissions:
+  contents: read
 
+jobs:
   build-and-push:
     name: Build & push image
     runs-on: ubuntu-latest

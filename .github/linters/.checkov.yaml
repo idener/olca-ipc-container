@@ -1,0 +1,9 @@
+---
+quiet: true
+skip-check:
+  # The base images come from build arguments, which Checkov cannot resolve.
+  - CKV_DOCKER_7
+  # It takes the USER of a build stage for the one of the final image.
+  - CKV_DOCKER_8
+  # Kubernetes runs its own probes and ignores HEALTHCHECK.
+  - CKV_DOCKER_2

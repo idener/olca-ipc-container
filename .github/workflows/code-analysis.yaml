@@ -3,13 +3,20 @@ name: Code Analysis
 
 on:
   pull_request:
-    branches: ['main']
+    branches: ["main"]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   linter:
     name: Lint code
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+      statuses: write # super-linter reports one status per linter
 
     steps:
       - name: Checkout Code
@@ -18,19 +25,23 @@ jobs:
           fetch-depth: 0
 
       - name: Run super-linter
-        uses: github/super-linter@v7.3.0
+        uses: super-linter/super-linter@v7.3.0
         if: github.event_name == 'pull_request'
         env:
           VALIDATE_ALL_CODEBASE: false
           DEFAULT_BRANCH: main
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VALIDATE_GITHUB_ACTIONS: false
+          # The dev and release image workflows are alike on purpose.
+          VALIDATE_JSCPD: false
 
       - name: Run super-linter
-        uses: github/super-linter@v7.3.0
+        uses: super-linter/super-linter@v7.3.0
         if: github.event_name == 'workflow_dispatch'
         env:
           VALIDATE_ALL_CODEBASE: true
           DEFAULT_BRANCH: main
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VALIDATE_GITHUB_ACTIONS: false
+          # The dev and release image workflows are alike on purpose.
+          VALIDATE_JSCPD: false
