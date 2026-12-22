@@ -8,12 +8,15 @@ on:
   pull_request:
     types: [opened, reopened, synchronize]
 
+permissions:
+  contents: read
+
 jobs:
   update-release:
     name: Update release draft
-    runs-on: idener-runners
+    runs-on: ubuntu-latest
     permissions:
-      contents: write      # required to create a github release
+      contents: write # required to create a github release
       pull-requests: write # required for autolabeler
 
     steps:

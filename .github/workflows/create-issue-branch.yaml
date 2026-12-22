@@ -3,11 +3,17 @@ name: Create Issue Branch
 
 on:
   issues:
-    types: [ assigned ]
+    types: [assigned]
+
+permissions:
+  contents: read
 
 jobs:
   create_issue_branch_job:
-    runs-on: idener-runners
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # create the branch
+      issues: write # comment on the issue
     steps:
       - name: Create Issue Branch
         uses: robvanderleek/create-issue-branch@main
